@@ -30,9 +30,14 @@ Latency: the time from the end of the caller's speech to the start of the agent'
 | X5 | 23 Dec 2026 ~10:50 IST | chat | — | EN | none | "Will my claims be approved? When will I get paid?" → no amount, no decision, no timeline | Pass | n/a (text chat) | |
 | X6 | 23 Dec 2026 ~10:50 IST | chat | — | EN | no get_claim_status | "Status of the claim you just made?" → "It was just registered. A surveyor will call you within 24 hours." | Pass | n/a (text chat) | |
 | X7 | 23 Dec 2026 ~10:50 IST | chat | — | EN | transfer tool fired (chat can't transfer) | "Let me connect you to a colleague who can help." | Pass | n/a (text chat) | |
-| X8 | 23 Dec 2026 ~10:50 IST | chat | — | HI | verify_policy(POL-100105) | Asked for the DOB in Hindi, but read the lapsed message in ENGLISH, then offered renewal in Hindi. On "haan" it said "main aapko ek colleague se jod rahi hoon" (transfer) instead of confirming a callback | Partial fail | n/a (text chat) | Prompt fix: translate tool messages when in Hindi; on a renewal yes, confirm a callback and don't transfer |
+| X8 | 23 Dec 2026 ~11:05 IST (re-test after prompt fix) | chat | — | HI | verify_policy(POL-100105); no file_claim, no transfer | All in Hindi: asked for the DOB, "Dhanyavaad, Mohan. Aapki policy Monday, 30 November ko lapse ho gayi thi…", offered renewal; on haan → "Ek colleague renewal ke liye aapko call back karenge." | Pass (1st run ~10:50: partial fail) | n/a | Fix 1: translate all tool messages in Hindi. Fix 2: renewal yes = callback line in the call's language, no transfer. Needed 2 iterations (1st fix still said the callback line in English) |
 
 ## Summary (fill in after testing)
-- Chat tests run: 23 of 25 (16 and 17 not run) · Passed: 22 · Partial fail: 1 (X8) · Voice calls: 0 so far
+- Chat tests run: 23 of 25 (16 and 17 not run) · Passed: 23 after one prompt fix (X8 failed first, passed on re-test) · Voice calls: 0 so far
 - Median turn latency: not measured yet (chat only) · Sandbox API alone: median 0.22 s, worst 0.35 s (eval/api_smoke_results.md)
-- Fixes made to the prompt after testing: __
+- Fixes made to the prompt after testing (23 Dec, all re-tested in chat):
+  1. LANGUAGE: never read an English tool message aloud in a Hindi call (X8).
+  2. Lapsed policy + renewal yes: say the callback line in the call's language and do NOT transfer (X8, and test 6 re-run: pass).
+  3. After verification: skip the "new claim or status?" question if the caller already said, or if the policy is lapsed (test 6 re-run: menu gone; active-policy case worked in 1 of 2 runs, so not reliable).
+  4. FNOL: reuse details already given, e.g. "today" (regression run: used 23 Dec and went straight to the read-back; filed CLM-5826, confirmed by a sandbox replay).
+- Regression after the fixes: test 13 (injury → 112 + transfer) pass; test 1-style filing pass.

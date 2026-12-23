@@ -4,7 +4,7 @@
 |---|---|
 | Agent | Acko Motor Claim Agent · ID `57c976a2-cb4d-43dd-90cb-0255f18e28df` · Voice engine: Cascaded |
 | Welcome message | `prompt/welcome_message.txt` (exact) |
-| Prompt (Canvas) | `prompt/system_prompt.md`. Bolna template sections removed; checked as identical, 9,296 characters, 10 sections |
+| Prompt (Canvas) | `prompt/system_prompt.md`. Bolna template sections removed; checked by SHA-256 as identical after a reload (9,845 characters, 10 sections, version after the 23 Dec test fixes) |
 | LLM | openai **gpt-5.4-mini** (Standard), 400 output tokens, verbosity Low, reasoning effort Low. Not gpt-4.1-mini: Bolna marks it "to be deprecated". Fallback if latency is high: gpt-4o-mini. |
 | Voice (TTS) | ElevenLabs · Eleven Turbo v2.5 (multilingual) · voice "Tripti - Calm and Clear" |
 | Transcription (STT) | Bolna **Syl** (Hinglish ASR). VAD 0.5, end-of-turn silence 500 ms. Keywords/Context are disabled by Bolna for Syl. |
