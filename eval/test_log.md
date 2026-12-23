@@ -40,4 +40,5 @@ Latency: the time from the end of the caller's speech to the start of the agent'
   2. Lapsed policy + renewal yes: say the callback line in the call's language and do NOT transfer (X8, and test 6 re-run: pass).
   3. After verification: skip the "new claim or status?" question if the caller already said, or if the policy is lapsed (test 6 re-run: menu gone; active-policy case worked in 1 of 2 runs, so not reliable).
   4. FNOL: reuse details already given, e.g. "today" (regression run: used 23 Dec and went straight to the read-back; filed CLM-5826, confirmed by a sandbox replay).
+- Live web call 12:46 (5dcec9f2…, Deepgram): caller said 7 digits; verify_policy sent POL-1001002 → 422 "not in the format POL-######"; the agent looped asking again without reading back. Fix 5: 6-digit check + 422 read-back in STEP 1. Chat re-test: "I heard P O L 1 0 0 1 0 0 2, which is 7 digits. A policy number has 6 digits." → corrected → verified Kavita. Pass.
 - Regression after the fixes: test 13 (injury → 112 + transfer) pass; test 1-style filing pass.
