@@ -1,0 +1,8 @@
+# Secrets and generated paste-ready copies (contain the class key)
+.env
+.env.*
+!.env.example
+build/
+# OS / editor
+.DS_Store
+*.swp
