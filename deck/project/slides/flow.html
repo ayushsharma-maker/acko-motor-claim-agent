@@ -1,0 +1,13 @@
+<section id="flow">
+<p class="eyebrow">Call flow · orange = tool call</p>
+<h2>One path, three safety exits</h2>
+<div class="lane"><p class="lanelabel">START</p><div class="step">Greet · follow the caller’s language</div><p class="arrow">→</p><div class="step">Policy number + date of birth</div><p class="arrow">→</p><div class="step tool">verify_policy</div><p class="arrow">→</p><div class="step">New claim or status?</div></div>
+<div class="lane"><p class="lanelabel">NEW CLAIM</p><div class="step">Date · damage type · what happened</div><p class="arrow">→</p><div class="step">Read back all four · clear yes</div><p class="arrow">→</p><div class="step tool">file_claim (once)</div><p class="arrow">→</p><div class="step">Claim ID, one character at a time</div></div>
+<div class="lane"><p class="lanelabel">STATUS</p><div class="step">Claim ID from verify or caller</div><p class="arrow">→</p><div class="step tool">get_claim_status</div><p class="arrow">→</p><div class="step">Is it the caller’s policy?</div><p class="arrow">→</p><div class="step">Status · next step · documents</div></div>
+<div class="grid3" style="margin-top:24px">
+<div class="card"><h3>Injury or dispute</h3><p>Stop the flow. Transfer to a human at once.</p></div>
+<div class="card"><h3>Two failed checks</h3><p>Ask once more, then transfer. Share nothing before verified.</p></div>
+<div class="card"><h3>Lapsed policy</h3><p>Do not file. Offer a renewal call from a colleague.</p></div>
+</div>
+<aside>The read-back gate and the ownership check are the two places a claim agent usually fails. Both are explicit steps here.</aside>
+</section>

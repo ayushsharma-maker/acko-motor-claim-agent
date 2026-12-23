@@ -1,0 +1,15 @@
+<section id="stack" class="foot">
+<p class="eyebrow">Under the hood</p>
+<h2>Bolna runs the call; the claim system stays the source of truth</h2>
+<table>
+<tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+<tr><td class="num">Speech to text</td><td>Multilingual STT, English + Hindi code-mix</td><td>Callers switch language mid-sentence</td></tr>
+<tr><td class="num">LLM</td><td>Tool-calling model, temperature 0.2</td><td>Follows a strict script; one question at a time</td></tr>
+<tr><td class="num">Text to speech</td><td>Multilingual voice, slightly slow</td><td>IDs read one character at a time, clearly</td></tr>
+<tr><td class="num">Tools</td><td>verify_policy · get_claim_status · file_claim</td><td>GET / GET / POST on the claim API, class key in Bolna only</td></tr>
+<tr><td class="num">API</td><td>Mesa sandbox /v1/insurance (mock Acko data)</td><td>Every reply carries a “message” the agent says aloud</td></tr>
+<tr><td class="num">Handoff</td><td>Bolna Transfer Call to the claims desk</td><td>Injury, dispute, two failed checks, tool failure</td></tr>
+</table>
+<p class="source">Prompt, tool JSON, eval set and smoke test: github.com/ayushsharma-maker/acko-motor-claim-agent · Exact STT/TTS models: [as set in Bolna]</p>
+<aside>No middleware: fewer moving parts. Guardrails live in the prompt and are verified by the eval set.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="proof" class="foot">
+<p class="eyebrow">Proof</p>
+<h2>Tested against the real API, then on real calls</h2>
+<div class="row">
+<div class="card" style="flex:1"><p class="big">18 / 18</p><h3>API checks pass</h3><p>Every sandbox case the agent relies on, including 401, 404, 409 and 422.</p></div>
+<div class="card" style="flex:1"><p class="big">0.22 s</p><h3>API median · 0.35 s worst</h3><p>Measured 23 Dec over 18 calls. Tool time only.</p></div>
+<div class="card" style="flex:1"><p class="big">[__ / __]</p><h3>Voice test calls pass</h3><p>25 scripted cases: the 17 from the brief plus 8 safety extras.</p></div>
+<div class="card" style="flex:1"><p class="big">[__ s]</p><h3>Turn latency median</h3><p>Worst: [__ s]. From Bolna call history.</p></div>
+</div>
+<p class="small" style="margin-top:40px">Voice results are filled only from Bolna call history after the testing window. The full log is in the repo (eval/test_log.md).</p>
+<p class="source">API figures: scripts/api_smoke_test.sh run on 23 Dec 2026 (eval/api_smoke_results.md).</p>
+<aside>Do not fill the bracketed numbers until the calls are done. Unfilled is better than invented.</aside>
+</section>
