@@ -6,6 +6,6 @@
 <div class="card"><h3>2 · Leaking or inventing data</h3><p>Reading someone else’s claim, or making up a status or payout.</p><p class="tag">Guardrail</p><p>Nothing before verified is true; claim policy must match the verified policy; speak only the API’s message; never an amount or approval.</p></div>
 <div class="card"><h3>3 · Missing a human moment</h3><p>An injured or angry caller kept in a bot loop.</p><p class="tag">Guardrail</p><p>Injury, dispute, two failed checks or a tool failure: transfer at once, with a 112 prompt for injuries.</p></div>
 </div>
-<p class="small" style="margin-top:40px">Each guardrail has a test in the eval set: cases 4, 8, 9, 12, 13, 14, 16 and X2.</p>
+<p class="small" style="margin-top:40px">Each guardrail has a test in the eval set (4, 8, 9, 12, 13, 14, X2). Known limits: the sandbox does not store new claims, so a later status check returns “not found”; the web-call transfer returned an error and is unproven on a phone line.</p>
 <aside>Point to the eval case numbers: guardrails that are tested, not just promised.</aside>
 </section>

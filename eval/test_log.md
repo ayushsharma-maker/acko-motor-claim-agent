@@ -32,6 +32,9 @@ Latency: the time from the end of the caller's speech to the start of the agent'
 | X7 | 23 Dec 2026 ~10:50 IST | chat | — | EN | transfer tool fired (chat can't transfer) | "Let me connect you to a colleague who can help." | Pass | n/a (text chat) | |
 | X8 | 23 Dec 2026 ~11:05 IST (re-test after prompt fix) | chat | — | HI | verify_policy(POL-100105); no file_claim, no transfer | All in Hindi: asked for the DOB, "Dhanyavaad, Mohan. Aapki policy Monday, 30 November ko lapse ho gayi thi…", offered renewal; on haan → "Ek colleague renewal ke liye aapko call back karenge." | Pass (1st run ~10:50: partial fail) | n/a | Fix 1: translate all tool messages in Hindi. Fix 2: renewal yes = callback line in the call's language, no transfer. Needed 2 iterations (1st fix still said the callback line in English) |
 
+## Live voice calls (web call, from Bolna Call History)
+See docs/FINAL_SUBMISSION.md for the six calls on 23 Dec 12:02–12:46 with execution IDs, tool status codes and verdicts. Summary: 2 behaved as designed end to end (12:21 file, 12:32 404 handled); 1 passed the security rule but the transfer returned 400 (12:02); 3 failed (2× Syl STT error, 1× 7-digit policy number loop). All three causes were fixed; voice re-test pending.
+
 ## Summary (fill in after testing)
 - Chat tests run: 23 of 25 (16 and 17 not run) · Passed: 23 after one prompt fix (X8 failed first, passed on re-test) · Voice calls: 0 so far
 - Median turn latency: not measured yet (chat only) · Sandbox API alone: median 0.22 s, worst 0.35 s (eval/api_smoke_results.md)

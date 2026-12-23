@@ -1,13 +1,13 @@
 <section id="proof" class="foot">
 <p class="eyebrow">Proof</p>
-<h2>Tested against the real API, then on real calls</h2>
+<h2>Tested on the real API, in chat, then on live calls</h2>
 <div class="row">
 <div class="card" style="flex:1"><p class="big">18 / 18</p><h3>API checks pass</h3><p>Every sandbox case the agent relies on, including 401, 404, 409 and 422.</p></div>
 <div class="card" style="flex:1"><p class="big">0.22 s</p><h3>API median · 0.35 s worst</h3><p>Measured 23 Dec over 18 calls. Tool time only.</p></div>
-<div class="card" style="flex:1"><p class="big">[__ / __]</p><h3>Voice test calls pass</h3><p>25 scripted cases: the 17 from the brief plus 8 safety extras.</p></div>
-<div class="card" style="flex:1"><p class="big">[__ s]</p><h3>Turn latency median</h3><p>Worst: [__ s]. From Bolna call history.</p></div>
+<div class="card" style="flex:1"><p class="big">23 / 23</p><h3>Scripted cases pass in chat</h3><p>Of 25 in the eval set; 1 failed first (Hindi) and passed after a prompt fix. 2 not run (wrong-key copy, latency).</p></div>
+<div class="card" style="flex:1"><p class="big">6 calls</p><h3>Live web calls</h3><p>3 worked as designed (verify, file, 404 handled). 3 failed: 2 speech-recognition outages, 1 policy-number loop. All fixed; voice re-test pending.</p></div>
 </div>
-<p class="small" style="margin-top:40px">Voice results are filled only from Bolna call history after the testing window. The full log is in the repo (eval/test_log.md).</p>
+<p class="small" style="margin-top:40px">Turn latency was not measured; one live tool call took 0.21 s. Every result is in the repo (eval/test_log.md), failures included.</p>
 <p class="source">API figures: scripts/api_smoke_test.sh run on 23 Dec 2026 (eval/api_smoke_results.md).</p>
-<aside>Do not fill the bracketed numbers until the calls are done. Unfilled is better than invented.</aside>
+<aside>Lead with the failures and the fixes: they show the testing was real.</aside>
 </section>
